@@ -4,7 +4,7 @@
 
 version: 1.0.0
 generated: '2026-06-24'
-total_skills: 11
+total_skills: 12
 skills:
 - name: absolute-init
   version: 0.5.0
@@ -33,6 +33,12 @@ skills:
 - name: absolute-simplify
   version: 0.5.0
   description: Autonomously simplify staged/unstaged git changes or a target path — reduce complexity, flatten nesting, remove redundancy and dead code.
+  category: workflow
+  commands: []
+
+- name: code-review
+  version: 0.1.0
+  description: Cross-model, two-axis code review (Standards + Spec) for local staged/unstaged changes, a git ref, or a PR — parallel sub-agents on a different model family, then main-agent fixes.
   category: workflow
   commands: []
 

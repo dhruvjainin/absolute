@@ -1,6 +1,6 @@
 # Absolute
 
-A focused development workflow engine for AI coding agents: eleven separate skills, each invoked directly — a one-time setup (`absolute-init`), a build loop (`absolute-work`, `absolute-spec`, `absolute-ui`, `absolute-simplify`, `absolute-docs`) and an engineering-health family (`absolute-upgrade`, `absolute-audit`, `absolute-prune`, `absolute-debt`, `absolute-deflake`).
+A focused development workflow engine for AI coding agents: twelve separate skills, each invoked directly — a one-time setup (`absolute-init`), a build loop (`absolute-work`, `absolute-spec`, `absolute-ui`, `absolute-simplify`, `code-review`, `absolute-docs`) and an engineering-health family (`absolute-upgrade`, `absolute-audit`, `absolute-prune`, `absolute-debt`, `absolute-deflake`).
 
 ## Project Structure
 
@@ -24,6 +24,9 @@ skills/
     SKILL.md
     README.md
     references/               # Language guides (golang, javascript, react, python, css, sql, tests, catalog)
+  code-review/                # Cross-model two-axis code review + fix loop
+    SKILL.md
+    README.md
   absolute-docs/              # Diátaxis-driven documentation
     SKILL.md
     README.md
@@ -67,7 +70,7 @@ CONTRIBUTING.md               # Full contribution guide
 
 ## Maintaining the Skills
 
-Eleven separate skills — not an open registry. When editing a skill, keep `SKILL.md`, `README.md`, and any files in `references/` in sync. Companion command references use the full skill name (e.g. `/absolute-work`, `/absolute-ui`). When editing `health-engine.md`, update the copy in each of the five health skill directories.
+Twelve separate skills — not an open registry. When editing a skill, keep `SKILL.md`, `README.md`, and any files in `references/` in sync. Companion command references use the full skill name (e.g. `/absolute-work`, `/absolute-ui`). When editing `health-engine.md`, update the copy in each of the five health skill directories.
 
 ## Package Manager
 

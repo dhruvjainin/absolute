@@ -1,6 +1,6 @@
 # Absolute
 
-**A development workflow engine for AI coding agents. Eleven separate skills — a one-time `absolute-init` (interview + stack detection → config), a build loop you run every day (`think → spec → plan → build → polish → document`), plus an engineering-health family that keeps the codebase maintained (deps, security, dead code, lint/type debt, flaky tests).**
+**A development workflow engine for AI coding agents. Twelve separate skills — a one-time `absolute-init` (interview + stack detection → config), a build loop you run every day (`think → spec → plan → build → polish → review → document`), plus an engineering-health family that keeps the codebase maintained (deps, security, dead code, lint/type debt, flaky tests).**
 
 > **Quick start:** install each skill via `npx skills add maddhruv/absolute-<name>`, then invoke it directly in your AI coding tool.
 
@@ -22,7 +22,7 @@
 
 Most coding agents are great at the middle of a task and bad at the edges. They start writing code before the design is settled, ship UIs that scream "an AI made this," leave the diff messier than it needed to be, and write docs that drift from the code. You end up babysitting.
 
-Absolute replaces that with **eleven opinionated skills** that cover the loop end to end:
+Absolute replaces that with **twelve opinionated skills** that cover the loop end to end:
 
 - **It refuses to guess.** `absolute-work` interviews you to a shared design one question at a time, writes a reviewed spec, and decomposes the work into a dependency-graphed task board — *before* any code. Want just the design? `absolute-spec` writes a reviewed design doc and stops.
 - **It builds safely.** Tasks run one wave at a time, test-first, with an independent evaluator grading each one. Blockers serialize; only provably-independent work parallelizes.
@@ -36,7 +36,7 @@ Absolute replaces that with **eleven opinionated skills** that cover the loop en
 
 ## What's Included
 
-Eleven skills, each installable independently. Works with any agent that supports the SKILL.md format: Claude Code, Gemini CLI, OpenAI Codex, Cursor, and [40+ more agents](#supported-agents).
+Twelve skills, each installable independently. Works with any agent that supports the SKILL.md format: Claude Code, Gemini CLI, OpenAI Codex, Cursor, and [40+ more agents](#supported-agents).
 
 **Setup** — run once per repo:
 
@@ -52,6 +52,7 @@ Eleven skills, each installable independently. Works with any agent that support
 | [`/absolute-spec`](skills/absolute-spec/SKILL.md) | Plan | Lightweight standalone design spec — codebase scan → bounded clarify pass → reviewed spec to `docs/plans/` → independent scored review → stop. For a doc to discuss or hand off, not build now. |
 | [`/absolute-ui`](skills/absolute-ui/SKILL.md) | Design | Build polished, modern UIs with concrete values — spacing, color, typography, layout, dark mode, accessibility, animations, components. |
 | [`/absolute-simplify`](skills/absolute-simplify/SKILL.md) | Polish | Autonomously simplify your working git changes — reduce complexity, flatten nesting, remove redundancy and dead code, keep tests green. |
+| [`/code-review`](skills/code-review/SKILL.md) | Review | Cross-model, two-axis code review (Standards + Spec) on local changes, a git ref, or a PR — parallel sub-agents on a different model family, then main-agent fixes and verification. |
 | [`/absolute-docs`](skills/absolute-docs/SKILL.md) | Document | Diátaxis-driven docs — tutorials, how-tos, reference, explanation, plus READMEs, CONTRIBUTING, ADRs. Detects your docs stack; verifies every claim against the code. |
 
 **Engineering health** — standing maintenance on green `main` (scan → risk-ranked gate → safe-wave fix → verify → report):
@@ -64,7 +65,7 @@ Eleven skills, each installable independently. Works with any agent that support
 | [`/absolute-debt`](skills/absolute-debt/SKILL.md) | Lint & typecheck debt paydown — clear pre-existing violations and suppressions one rule per wave, fixing causes not symptoms. |
 | [`/absolute-deflake`](skills/absolute-deflake/SKILL.md) | Flaky test fixes — detect nondeterminism empirically, diagnose the root cause, fix it (never retry/skip/sleep), verify across many randomized runs. |
 
-Behind the skills: **11 full command flows + 1 shared health engine + 41 deep-dive guides** (typography, color theory, the safe-wave execution algorithm, language-specific simplification catalogs, per-stack docs conventions, and more), loaded only when the task needs them.
+Behind the skills: **12 full command flows + 1 shared health engine + 41 deep-dive guides** (typography, color theory, the safe-wave execution algorithm, language-specific simplification catalogs, per-stack docs conventions, and more), loaded only when the task needs them.
 
 ---
 
@@ -95,12 +96,12 @@ INTAKE & BRAINSTORM ─ gate ─ SPEC ─ gate ─ DECOMPOSE & PLAN ─ gate ─
 
 ## Installation
 
-Install skills with the [`skills`](https://github.com/vercel-labs/skills) CLI via `npx`. Install all eleven at once or pick only what you need:
+Install skills with the [`skills`](https://github.com/vercel-labs/skills) CLI via `npx`. Install all twelve at once or pick only what you need:
 
 ```bash
-# Install all eleven skills
+# Install all twelve skills
 npx skills add maddhruv/absolute-init maddhruv/absolute-work maddhruv/absolute-spec \
-  maddhruv/absolute-ui maddhruv/absolute-simplify maddhruv/absolute-docs \
+  maddhruv/absolute-ui maddhruv/absolute-simplify maddhruv/code-review maddhruv/absolute-docs \
   maddhruv/absolute-upgrade maddhruv/absolute-audit maddhruv/absolute-prune \
   maddhruv/absolute-debt maddhruv/absolute-deflake
 
