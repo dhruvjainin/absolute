@@ -1,177 +1,195 @@
 # Absolute
 
-**A development workflow engine for AI coding agents. Thirteen separate skills — a one-time `absolute-init` (interview + stack detection → config), a build loop you run every day (`think → spec → plan → build → polish → review → document`), plus an engineering-health family that keeps the codebase maintained (deps, security, dead code, lint/type debt, flaky tests).**
-
-> **Quick start:** install each skill via `npx skills add maddhruv/absolute-<name>`, then invoke it directly in your AI coding tool.
+**A focused development workflow engine for AI coding agents.** Thirteen standalone skills — a one-time setup (`absolute-init`), an everyday build loop (`brainstorm → spec → work → ui → simplify → code-review → docs`), and an engineering-health family (`upgrade`, `audit`, `prune`, `debt`, `deflake`) — backed by **48 deep-dive reference guides** and **1 shared health engine**.
 
 ```bash
-/absolute-init                                              # interview + detect stack → write config the commands read
-/brainstorm "Add webhook retries with dead-letter queues"  # think through non-obvious design decisions one by one
-/absolute-work "Add OAuth2 login with Google and GitHub"   # plan it, build it, verify it
-/absolute-spec "Design a commenting system"                 # write a reviewed design doc, don't build yet
-/absolute-ui "Design a pricing page"                        # make it look intentional, not generated
-/absolute-simplify                                          # clean the diff before you commit
-/absolute-docs "Write a getting-started tutorial"           # document what you shipped
-/absolute-upgrade                                           # bring dependencies up to date, safely
-/absolute-audit                                             # scan deps + code for vulnerabilities
-/absolute-deflake                                           # fix the tests that fail randomly
+# Install all 13 skills
+npx skills add dhruvjainin/absolute
+
+# Or install individual skills
+npx skills add dhruvjainin/absolute --skill brainstorm --skill code-review
 ```
 
 ---
 
 ## Why Absolute?
 
-Most coding agents are great at the middle of a task and bad at the edges. They start writing code before the design is settled, ship UIs that scream "an AI made this," leave the diff messier than it needed to be, and write docs that drift from the code. You end up babysitting.
+Most coding agents are strong in the middle of a task and weak at the edges: they jump into code before the design is settled, overwhelm you with obvious questions, ship generic UIs, review their own code with the same blind spots, and let docs drift from reality.
 
-Absolute replaces that with **thirteen opinionated skills** that cover the loop end to end:
+Absolute solves this with **13 opinionated, standalone skills**:
 
-- **It refuses to guess.** `absolute-work` interviews you to a shared design one question at a time, writes a reviewed spec, and decomposes the work into a dependency-graphed task board — *before* any code. Want just the design? `absolute-spec` writes a reviewed design doc and stops.
-- **It builds safely.** Tasks run one wave at a time, test-first, with an independent evaluator grading each one. Blockers serialize; only provably-independent work parallelizes.
-- **It has taste.** `absolute-ui` encodes concrete CSS/Tailwind values — spacing scales, color ratios, type scales, motion rules — not vague advice like "make it clean."
-- **It cleans up after itself.** `absolute-simplify` reduces complexity in your actual git changes and runs your tests to prove nothing broke.
-- **It tells the truth.** `absolute-docs` writes Diátaxis-correct documentation and verifies every snippet, flag, and default against your real code.
-- **It keeps the codebase healthy.** Five maintenance skills run on green `main` — `absolute-upgrade` (dependency bumps), `absolute-audit` (security/CVE scan), `absolute-prune` (dead code & deps), `absolute-debt` (lint/type debt), `absolute-deflake` (flaky tests) — each a risk-ranked, gated, safe-wave scan-and-fix that never cheats the checker.
-- **You stay in control.** Hard gates between phases, bounded scope, and **never auto-commits** — every skill writes files and reports; you commit.
-
----
-
-## What's Included
-
-Thirteen skills, each installable independently. Works with any agent that supports the SKILL.md format: Claude Code, Gemini CLI, OpenAI Codex, Cursor, and [40+ more agents](#supported-agents).
-
-**Setup** — run once per repo:
-
-| Skill | Phase | What it does |
-|---|---|---|
-| [`/absolute-init`](skills/absolute-init/SKILL.md) | Setup | Interview how you want absolute to behave (output style, autonomy/gating, TDD strictness, spec dir, families) + detect the stack once, then write `.absolute.config.json` (project, committed) and optionally `~/.absolute/config.json` (user defaults + per-project overrides). Every other skill reads it instead of re-detecting; non-destructive, never commits. |
-
-**Build loop** — the everyday flow:
-
-| Skill | Phase | What it does |
-|---|---|---|
-| [`/brainstorm`](skills/brainstorm/SKILL.md) | Think | Focused, repo-aware brainstorming — reads `AGENTS.md`, `GLOSSARY.md`, `DESIGN.md`, ADRs, and code first, then asks only genuinely non-obvious decisions one question at a time with numbered choices and a recommended first option. |
-| [`/absolute-work`](skills/absolute-work/SKILL.md) | Think · Plan · Build | End-to-end, phase-gated SDLC — brainstorm → spec → task board → safe-wave TDD execution → verify → converge. Handles features, bugs, refactors, greenfield, planning breakdowns, and migrations. |
-| [`/absolute-spec`](skills/absolute-spec/SKILL.md) | Plan | Lightweight standalone design spec — codebase scan → bounded clarify pass → reviewed spec to `docs/plans/` → independent scored review → stop. For a doc to discuss or hand off, not build now. |
-| [`/absolute-ui`](skills/absolute-ui/SKILL.md) | Design | Build polished, modern UIs with concrete values — spacing, color, typography, layout, dark mode, accessibility, animations, components. |
-| [`/absolute-simplify`](skills/absolute-simplify/SKILL.md) | Polish | Autonomously simplify your working git changes — reduce complexity, flatten nesting, remove redundancy and dead code, keep tests green. |
-| [`/code-review`](skills/code-review/SKILL.md) | Review | Cross-model, two-axis code review (Standards + Spec) on local changes, a git ref, or a PR — parallel sub-agents on a different model family, then main-agent fixes and verification. |
-| [`/absolute-docs`](skills/absolute-docs/SKILL.md) | Document | Diátaxis-driven docs — tutorials, how-tos, reference, explanation, plus READMEs, CONTRIBUTING, ADRs. Detects your docs stack; verifies every claim against the code. |
-
-**Engineering health** — standing maintenance on green `main` (scan → risk-ranked gate → safe-wave fix → verify → report):
-
-| Skill | What it does |
-|---|---|
-| [`/absolute-upgrade`](skills/absolute-upgrade/SKILL.md) | Dependency upgrades — outdated/vulnerable deps in semver waves (patch/minor batched, majors gated and changelog-read), lockfiles regenerated, tests green after each. |
-| [`/absolute-audit`](skills/absolute-audit/SKILL.md) | Vulnerability & security scan (defensive, your own repo) — dependency CVEs plus risky code patterns, severity × reachability triaged and remediated without suppressing. Complements `/security-review`. |
-| [`/absolute-prune`](skills/absolute-prune/SKILL.md) | Dead code & dependency cleanup, repo-wide — unused deps, unreferenced exports, unreachable code, orphaned files, removed only with tool evidence. |
-| [`/absolute-debt`](skills/absolute-debt/SKILL.md) | Lint & typecheck debt paydown — clear pre-existing violations and suppressions one rule per wave, fixing causes not symptoms. |
-| [`/absolute-deflake`](skills/absolute-deflake/SKILL.md) | Flaky test fixes — detect nondeterminism empirically, diagnose the root cause, fix it (never retry/skip/sleep), verify across many randomized runs. |
-
-Behind the skills: **13 full command flows + 1 shared health engine + 41 deep-dive guides** (typography, color theory, the safe-wave execution algorithm, language-specific simplification catalogs, per-stack docs conventions, and more), loaded only when the task needs them.
+- **Think before coding — without interrogation fatigue.** `/brainstorm` reads your repo's `AGENTS.md`, `GLOSSARY.md`, `DESIGN.md`, ADRs, and code first, then asks *only* the genuinely non-obvious decisions one question at a time.
+- **Spec cleanly, build safely.** `/absolute-spec` produces an independently reviewed design doc and stops. `/absolute-work` runs the full phase-gated lifecycle: intake → spec → dependency-graphed task board → safe-wave TDD execution → verification.
+- **Review with a second pair of eyes.** `/code-review` spawns parallel **Standards** and **Spec** sub-agents on a *different model family* than the coding model, reports both axes separately, and then fixes and verifies findings in the main agent.
+- **Design with concrete taste.** `/absolute-ui` brings 27 topic guides encoding real spacing scales, color ratios, typography, dark mode, accessibility, and motion rules — not vague prompts.
+- **Keep diffs tight and docs honest.** `/absolute-simplify` trims complexity in your actual git diff with language-specific catalogs and green tests. `/absolute-docs` writes Diátaxis-structured documentation verified against your real code.
+- **Maintain codebase health on green `main`.** Five dedicated maintenance skills (`upgrade`, `audit`, `prune`, `debt`, `deflake`) run a shared scan → risk-ranked gate → safe-wave fix → verify loop without suppressing warnings or skipping tests.
+- **Human in control.** Hard gates between phases, bounded scope, and **never auto-commits** — every skill writes files, verifies, and reports; you commit.
 
 ---
 
-## Usage
+## All 13 Skills
+
+Works with any agent supporting the `SKILL.md` format: Claude Code, GitHub Copilot CLI, Gemini CLI, OpenAI Codex, Cursor, Windsurf, and [40+ more agents](#supported-agents).
+
+### Setup
+
+Run once per repository to detect your stack and save preferences to `.absolute.config.json` (and optionally `~/.absolute/config.json`) so every other skill reads it instead of re-detecting.
+
+| Skill | What it does | Docs |
+|---|---|---|
+| [`/absolute-init`](skills/absolute-init/SKILL.md) | One-time setup — interviews workflow preferences (autonomy, TDD strictness, output style, spec dir) and detects your stack, test runner, linter, formatter, UI, and docs setup. | [README](skills/absolute-init/README.md) |
+
+### Build Loop
+
+The everyday flow from rough idea to shipped, reviewed, and documented code:
+
+| Skill | Stage | What it does | Docs |
+|---|---|---|---|
+| [`/brainstorm`](skills/brainstorm/SKILL.md) | Think | Focused, repo-aware brainstorming — reads `AGENTS.md`, `GLOSSARY.md`, `DESIGN.md`, ADRs, and code first, then asks only non-obvious decisions one at a time with numbered choices and a recommended first option. | [README](skills/brainstorm/README.md) |
+| [`/absolute-spec`](skills/absolute-spec/SKILL.md) | Spec | Lightweight standalone design spec — codebase scan → bounded clarify pass → concrete spec written to `docs/plans/` → independent scored review → stop. No build. | [README](skills/absolute-spec/README.md) |
+| [`/absolute-work`](skills/absolute-work/SKILL.md) | Plan · Build | End-to-end, phase-gated SDLC — brainstorm → reviewed spec → dependency-graphed task board → safe-wave TDD execution → verification → converge. | [README](skills/absolute-work/README.md) |
+| [`/absolute-ui`](skills/absolute-ui/SKILL.md) | Design | Polished, intentional UIs with concrete CSS/Tailwind values across 27 guides (typography, color, spacing, dark mode, accessibility, dashboards, forms, motion, and more). | [README](skills/absolute-ui/README.md) |
+| [`/absolute-simplify`](skills/absolute-simplify/SKILL.md) | Polish | Diff-scoped code simplification — flattens nesting, reduces complexity, removes redundancy and dead code across 8 language/domain guides, keeping tests green. | [README](skills/absolute-simplify/README.md) |
+| [`/code-review`](skills/code-review/SKILL.md) | Review | Cross-model, two-axis code review (**Standards** + **Spec**) for local changes, a git ref, or a GitHub PR — parallel sub-agents on a different model family, followed by main-agent fixes and verification. | [README](skills/code-review/README.md) |
+| [`/absolute-docs`](skills/absolute-docs/SKILL.md) | Document | Diátaxis-driven documentation — tutorials, how-tos, reference, explanation, READMEs, CONTRIBUTING, and ADRs verified against real code. | [README](skills/absolute-docs/README.md) |
+
+### Engineering Health
+
+Standing maintenance skills designed to run on green `main` via a shared **scan → risk-ranked gate → safe-wave fix → verify → report** engine:
+
+| Skill | What it does | Docs |
+|---|---|---|
+| [`/absolute-upgrade`](skills/absolute-upgrade/SKILL.md) | Dependency upgrades in semver waves — patch/minor batched, majors gated and changelog-read, lockfiles regenerated, tests green after each wave. | [README](skills/absolute-upgrade/README.md) |
+| [`/absolute-audit`](skills/absolute-audit/SKILL.md) | Defensive vulnerability & security scan — dependency CVEs plus risky code patterns, triaged by severity × reachability and remediated without suppressions. | [README](skills/absolute-audit/README.md) |
+| [`/absolute-prune`](skills/absolute-prune/SKILL.md) | Repo-wide dead code & dependency cleanup — unused deps, unreferenced exports, unreachable code, and orphaned files removed only with tool evidence. | [README](skills/absolute-prune/README.md) |
+| [`/absolute-debt`](skills/absolute-debt/SKILL.md) | Lint & typecheck debt paydown — clears pre-existing violations and suppressions one rule per wave, fixing root causes rather than symptoms. | [README](skills/absolute-debt/README.md) |
+| [`/absolute-deflake`](skills/absolute-deflake/SKILL.md) | Flaky test fixes — empirical nondeterminism detection, root-cause diagnosis, real fixes (never retry/skip/sleep), verified across randomized runs. | [README](skills/absolute-deflake/README.md) |
+
+---
+
+## How the Workflows Fit Together
+
+### Everyday Build Loop
+
+```
+/brainstorm  →  /absolute-spec  →  /absolute-work  →  /absolute-ui  →  /absolute-simplify  →  /code-review  →  /absolute-docs
+```
+
+Every skill is standalone — use the full chain or jump straight into the single skill you need.
+
+Inside `/absolute-work`, state lives in a local `.absolute-work/board.md` so work survives across sessions and stops at a hard gate between every phase:
+
+```
+INTAKE ─ gate ─ SPEC ─ gate ─ DECOMPOSE ─ gate ─ EXECUTE (safe waves) ─ gate ─ VERIFY ─ gate ─ CONVERGE
+```
+
+### Engineering Health Loop
+
+All five health skills share `references/health-engine.md`:
+
+```
+SCAN (tool evidence) ─→ RISK-RANKED GATE ─→ SAFE-WAVE FIX ─→ VERIFY (tests/lint/build) ─→ REPORT
+```
+
+---
+
+## Usage Examples
 
 ```bash
-/absolute-init                                                 # one-time: interview + detect stack → config
-/absolute-work "Pick up this ticket: migrate the REST API from v2 to v3"
-/absolute-work "Grill me on my plan for a real-time chat feature, then build it"
-/absolute-spec "Draft a design doc for our rate limiter, don't build it yet"
-/absolute-ui "Make this dashboard feel less like AI slop"
+# Setup (once per repo)
+/absolute-init
+
+# Think, spec, and build
+/brainstorm "Add webhook retries with dead-letter queues"
+/absolute-spec "Design a rate limiter for public API routes"
+/absolute-work "Add OAuth2 login with Google and GitHub"
+
+# Design, polish, review, and document
+/absolute-ui "Redesign the billing dashboard with clear hierarchy"
 /absolute-simplify "clean up my changes in src/api/"
-/absolute-docs "Improve this README, it's 800 lines of everything"
-/absolute-upgrade "Bring our dependencies up to date"
-/absolute-prune "Remove dead code and unused dependencies"
-/absolute-deflake "Fix the flaky tests in our CI"
-```
+/code-review                                          # review local changes + fix
+/code-review #123 --review-only                       # review PR #123 without editing
+/absolute-docs "Write a getting-started tutorial"
 
-### The `absolute-work` lifecycle
-
-`absolute-work` stops at a hard gate between every phase, so you stay in control the whole way. State lives in a local `.absolute-work/board.md` that survives across sessions — resume, audit decisions, or hand off.
-
-```
-INTAKE & BRAINSTORM ─ gate ─ SPEC ─ gate ─ DECOMPOSE & PLAN ─ gate ─ EXECUTE ─ gate ─ VERIFY ─ gate ─ CONVERGE
+# Engineering health
+/absolute-upgrade                                     # upgrade dependencies in semver waves
+/absolute-audit                                       # scan deps + code for vulnerabilities
+/absolute-prune                                       # remove dead code and unused deps
+/absolute-debt                                        # pay down lint & typecheck debt
+/absolute-deflake                                     # find and fix flaky tests
 ```
 
 ---
 
 ## Installation
 
-Install skills with the [`skills`](https://github.com/vercel-labs/skills) CLI via `npx`. Install all thirteen at once or pick only what you need:
+Install with the [`skills`](https://github.com/vercel-labs/skills) CLI via `npx`:
 
 ```bash
-# Install all thirteen skills
-npx skills add maddhruv/brainstorm maddhruv/absolute-init maddhruv/absolute-work maddhruv/absolute-spec \
-  maddhruv/absolute-ui maddhruv/absolute-simplify maddhruv/code-review maddhruv/absolute-docs \
-  maddhruv/absolute-upgrade maddhruv/absolute-audit maddhruv/absolute-prune \
-  maddhruv/absolute-debt maddhruv/absolute-deflake
+# Install all 13 skills from this repository
+npx skills add dhruvjainin/absolute
 
-# Or install individually
-npx skills add maddhruv/absolute-work
-npx skills add maddhruv/absolute-ui
-```
+# Install specific skills only
+npx skills add dhruvjainin/absolute --skill brainstorm --skill code-review --skill absolute-work
 
-Then invoke each skill by name (e.g. `/absolute-work`) and reload your agent if needed.
+# Install globally (available across all projects)
+npx skills add dhruvjainin/absolute -g
 
-```bash
-# Globally, available across all projects
-npx skills add maddhruv/absolute-work -g
-
-# To a specific agent
-npx skills add maddhruv/absolute-work -a claude-code
+# Target a specific agent
+npx skills add dhruvjainin/absolute -a claude-code
 
 # Non-interactive (CI/CD friendly)
-npx skills add maddhruv/absolute-work -g -a claude-code -y
+npx skills add dhruvjainin/absolute -g -a claude-code -y
 ```
 
-### Managing installs
+### Managing Installs
 
 ```bash
 npx skills list                      # list installed skills
 npx skills check                     # check for updates
-npx skills update                    # update everything
-npx skills remove absolute-work      # remove a skill
+npx skills update                    # update installed skills
+npx skills remove brainstorm         # remove a skill
 ```
 
 | Scope | Flag | Location | Use case |
 |---|---|---|---|
-| **Project** | (default) | `./<agent>/skills/` | Committed with your project, shared with the team |
+| **Project** | *(default)* | `./<agent>/skills/` | Committed with your project, shared with the team |
 | **Global** | `-g` | `~/<agent>/skills/` | Available across all projects |
 
-### Supported agents
+### Supported Agents
 
-The CLI supports 40+ agents including Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf, Cline, and Roo Code. See the full list in the [skills CLI docs](https://github.com/vercel-labs/skills#supported-agents).
+Compatible with 40+ agents including Claude Code, GitHub Copilot CLI, OpenAI Codex, Gemini CLI, Cursor, Windsurf, Cline, and Roo Code. See the full list in the [skills CLI docs](https://github.com/vercel-labs/skills#supported-agents).
 
 ---
 
-## How it's built
+## Repository Layout
 
 ```
 skills/
+  absolute-init/              SKILL.md, README.md
   brainstorm/                 SKILL.md, README.md
-  absolute-init/              # One-time setup
-    SKILL.md                  # Full flow + frontmatter
-    README.md
-  absolute-work/              # End-to-end SDLC
-    SKILL.md
-    README.md
-    references/               # intake-playbook, spec-writing, execution-model, etc.
   absolute-spec/              SKILL.md, README.md
-  absolute-ui/                SKILL.md, README.md, references/ (25 design guides)
-  absolute-simplify/          SKILL.md, README.md, references/ (language guides)
-  absolute-docs/              SKILL.md, README.md, references/ (doc-type guides)
+  absolute-work/              SKILL.md, README.md, references/ (6 workflow guides)
+  absolute-ui/                SKILL.md, README.md, references/ (27 UI/design guides)
+  absolute-simplify/          SKILL.md, README.md, references/ (8 language & catalog guides)
+  code-review/                SKILL.md, README.md
+  absolute-docs/              SKILL.md, README.md, references/ (7 Diátaxis & stack guides)
   absolute-upgrade/           SKILL.md, README.md, references/health-engine.md
   absolute-audit/             SKILL.md, README.md, references/health-engine.md
   absolute-prune/             SKILL.md, README.md, references/health-engine.md
   absolute-debt/              SKILL.md, README.md, references/health-engine.md
   absolute-deflake/           SKILL.md, README.md, references/health-engine.md
+skills.yaml                   Machine-readable index of all 13 skills
+CONTRIBUTING.md               Contribution & skill-authoring guide
 ```
 
-Each skill is self-contained. See [CONTRIBUTING.md](CONTRIBUTING.md) to edit a skill or add a new one.
+Each skill is self-contained and loads its `references/` only when needed.
 
 ---
 
-## License
+## Contributing & License
 
-[MIT](LICENSE)
+See [CONTRIBUTING.md](CONTRIBUTING.md) for skill requirements, frontmatter rules, and PR guidelines.
+
+Licensed under [MIT](LICENSE).
