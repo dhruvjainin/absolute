@@ -3,9 +3,15 @@
 # Use this as a sitemap/API for discovering skills
 
 version: 1.0.0
-generated: '2026-06-24'
-total_skills: 12
+generated: '2026-12-16'
+total_skills: 13
 skills:
+- name: brainstorm
+  version: 0.1.0
+  description: Focused, repo-aware brainstorming — reads AGENTS.md, GLOSSARY.md, DESIGN.md, ADRs, and code first, then asks only non-obvious decisions one at a time with numbered choices.
+  category: workflow
+  commands: []
+
 - name: absolute-init
   version: 0.5.0
   description: One-time setup — interview + stack detection → JSON config that every other absolute-* skill reads instead of re-detecting.
